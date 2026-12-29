@@ -1,33 +1,50 @@
-"use client";
-
-import ProjectCard from "./ProjectCard";
-import SectionHeading from "@/components/ui/SectionHeading";
 import { PROJECTS } from "@/data/portfolioData";
+import SectionHeading from "../ui/SectionHeading";
+import ProjectCard from "./ProjectCard";
+import StackFrame from "./StackFrame";
+
+function Circuit() {
+  return (
+    <svg className="circuit" viewBox="0 0 1000 180" fill="none" aria-hidden>
+      {[-3, -2, -1, 0, 1, 2, 3].map((i) => {
+        const x = 500 + i * 85;
+        const y = 20 + Math.abs(i) * 12;
+        const path = `M${x} 0 V${y} L${500 + i * 12} ${y + 65} V166`;
+        return (
+          <g key={i}>
+            <path d={path} stroke="currentColor" opacity=".16" />
+            <path
+              className="trace"
+              pathLength="1"
+              d={path}
+              stroke="currentColor"
+            />
+            <circle cx={500 + i * 12} cy="166" r="2.5" fill="currentColor" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
 
 export default function ProjectsSection() {
   return (
-    <section id="portfolio" className="relative py-20 overflow-hidden">
-      {/* Background patterns */}
-      <div className="absolute inset-0 tech-grid-bg-sm opacity-30 pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_50%,rgba(10,46,101,0.15),transparent)] pointer-events-none" />
-
-      <div className="relative z-10">
-        <SectionHeading
-          overline="Meu trabalho"
-          title="Veja alguns dos"
-          highlightedTitle="projetos realizados"
-        />
-
-        <div className="flex flex-col gap-8 md:pb-16 md:mx-16 lg:mx-32 mx-4">
+    <>
+      <Circuit />
+      <section id="portfolio" className="wrap block-section">
+        <SectionHeading overline="Portfólio" title="Projetos selecionados" />
+        <div className="gallery">
           {PROJECTS.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              alignment={index % 2 === 0 ? "left" : "right"}
-            />
+            <StackFrame key={project.id} last={index === PROJECTS.length - 1}>
+              <ProjectCard
+                project={project}
+                index={index}
+                count={PROJECTS.length}
+              />
+            </StackFrame>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
